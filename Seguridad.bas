@@ -114,20 +114,7 @@ Sub GenerarRotulo()
         End If
         
         ' Dando formato a la página para imprimir
-        With Domicilio.PageSetup
-            .Orientation = xlPortrait
-            .TopMargin = Application.CentimetersToPoints(1)
-            .RightMargin = Application.CentimetersToPoints(0.6)
-            .BottomMargin = Application.CentimetersToPoints(1)
-            .LeftMargin = Application.CentimetersToPoints(0.6)
-            .HeaderMargin = Application.CentimetersToPoints(0.2)
-            .FooterMargin = Application.CentimetersToPoints(0.2)
-            .CenterHorizontally = True
-            .Zoom = 115
-            .FitToPagesTall = 1
-            .FitToPagesWide = 1
-            .PaperSize = xlPaperA4
-        End With
+        Call FormatoImpresion(Domicilio)
         
         ' CONTROLANDO PROFORMA
         If provincia = Datos.Range("A24").Value Then
@@ -204,20 +191,7 @@ Sub GenerarRotulo()
         provincia = UCase(Sucursal.Range("C33").Value)
         
         ' Formato correcto de impresión
-        With Sucursal.PageSetup
-            .Orientation = xlPortrait
-            .TopMargin = Application.CentimetersToPoints(1)
-            .RightMargin = Application.CentimetersToPoints(0.6)
-            .BottomMargin = Application.CentimetersToPoints(1)
-            .LeftMargin = Application.CentimetersToPoints(0.6)
-            .HeaderMargin = Application.CentimetersToPoints(0.2)
-            .FooterMargin = Application.CentimetersToPoints(0.2)
-            .CenterHorizontally = True
-            .Zoom = 115
-            .FitToPagesTall = 1
-            .FitToPagesWide = 1
-            .PaperSize = xlPaperA4
-        End With
+        Call FormatoImpresion(Sucursal)
         
         ' CONTROLANDO PROFORMA
         If provincia = Datos.Range("A24").Value Then
@@ -440,3 +414,20 @@ Sub Desproteger()
     Next ws
 End Sub
 
+Function FormatoImpresion(Hoja As Worksheet)
+    ' Formato correcto de impresión
+    With Hoja.PageSetup
+        .Orientation = xlPortrait
+        .TopMargin = Application.CentimetersToPoints(1)
+        .RightMargin = Application.CentimetersToPoints(0.6)
+        .BottomMargin = Application.CentimetersToPoints(1)
+        .LeftMargin = Application.CentimetersToPoints(0.6)
+        .HeaderMargin = Application.CentimetersToPoints(0.2)
+        .FooterMargin = Application.CentimetersToPoints(0.2)
+        .CenterHorizontally = True
+        .Zoom = 115
+        .FitToPagesTall = 1
+        .FitToPagesWide = 1
+        .PaperSize = xlPaperA4
+    End With
+End Function
